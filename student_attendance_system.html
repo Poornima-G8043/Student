@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance & Result Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Student Attendance & Result Management System</h1>
+            <p>Jain College of Engineering & Research, Belagavi</p>
+        </div>
+
+        <div class="content">
+            <!-- Login Form -->
+            <div id="loginSection" class="login-form">
+                <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Login</h2>
+                <div id="alertBox"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>User Role</label>
+                        <select id="userRole" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div style="margin-top: 20px; padding: 15px; background: #e7f3ff; border-radius: 8px; font-size: 13px;">
+                    <strong>Demo Credentials:</strong><br>
+                    Admin: admin/admin123<br>
+                    Teacher: teacher1/teacher123<br>
+                    Student: student1/student123
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTab('overview')">Overview</button>
+                    <button class="nav-tab" onclick="switchTab('students')">Manage Students</button>
+                    <button class="nav-tab" onclick="switchTab('reports')">Reports</button>
+                </div>
+
+                <div id="overview" class="tab-content active">
+                    <div class="grid">
+                        <div class="stat-card">
+                            <h4>Total Students</h4>
+                            <p id="totalStudents">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Total Teachers</h4>
+                            <p>5</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Classes</h4>
+                            <p>12</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Attendance Rate</h4>
+                            <p id="attendanceRate">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="students" class="tab-content">
+                    <div class="card">
+                        <h3>Add New Student</h3>
+                        <div id="studentAlert"></div>
+                        <form id="addStudentForm" class="form-inline">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" id="studentName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Roll No</label>
+                                <input type="text" id="studentRoll" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Class</label>
+                                <input type="text" id="studentClass" required>
+                            </div>
+                            <button type="submit" class="btn">Add Student</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3>Student List</h3>
+                        <table id="studentTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="reports" class="tab-content">
+                    <div class="card">
+                        <h3>Attendance Reports</h3>
+                        <table id="attendanceReportTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Total Days</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceReportBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <h2>Teacher Dashboard</h2>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTab('attendance')">Mark Attendance</button>
+                    <button class="nav-tab" onclick="switchTab('results')">Enter Results</button>
+                    <button class="nav-tab" onclick="switchTab('view-reports')">View Reports</button>
+                </div>
+
+                <div id="attendance" class="tab-content active">
+                    <div class="card">
+                        <h3>Mark Attendance - <span id="currentDate"></span></h3>
+                        <div id="attendanceAlert"></div>
+                        <form id="attendanceForm">
+                            <div class="form-group">
+                                <label>Select Class</label>
+                                <select id="attendanceClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn" onclick="loadAttendanceStudents()">Load Students</button>
+                        </form>
+
+                        <div id="attendanceList" class="hidden" style="margin-top: 20px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Name</th>
+                                        <th>Present</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody"></tbody>
+                            </table>
+                            <button class="btn" style="margin-top: 20px;" onclick="submitAttendance()">Submit Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="results" class="tab-content">
+                    <div class="card">
+                        <h3>Enter Exam Results</h3>
+                        <div id="resultAlert"></div>
+                        <form id="resultForm">
+                            <div class="form-group">
+                                <label>Student Roll No</label>
+                                <input type="text" id="resultRoll" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <input type="text" id="resultSubject" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Marks (out of 100)</label>
+                                <input type="number" id="resultMarks" min="0" max="100" required>
+                            </div>
+                            <button type="submit" class="btn">Submit Result</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="view-reports" class="tab-content">
+                    <div class="card">
+                        <h3>Student Reports</h3>
+                        <table id="teacherReportTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Attendance %</th>
+                                    <th>Average Marks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherReportBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="dashboard">
+                <div class="dashboard-header">
+                    <h2>Student Dashboard</h2>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+
+                <div class="grid">
+                    <div class="stat-card">
+                        <h4>Attendance Percentage</h4>
+                        <p id="studentAttendance">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Average Marks</h4>
+                        <p id="studentAverage">0</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>My Attendance Record</h3>
+                    <table id="studentAttendanceTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentAttendanceBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>My Results</h3>
+                    <table id="studentResultTable">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentResultBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
